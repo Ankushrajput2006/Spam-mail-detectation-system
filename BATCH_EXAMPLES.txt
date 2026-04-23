@@ -1,0 +1,48 @@
+You can copy and paste these emails into the "Classify Multiple Emails" section.
+Separate each email with "---" on a new line.
+
+Example Batch Input (copy all below, starting from "Get 50%..."):
+
+---
+
+Get 50% off today! Limited time offer. Click here now!
+---
+Please find the attached quarterly report for review
+---
+You've won a free iPhone! Claim your prize today
+---
+Meeting tomorrow at 10 AM in conference room B
+---
+Urgent action required! Update your account immediately
+---
+Team lunch tomorrow at noon. RSVP by EOD today
+---
+Congratulations! You're selected to win $1000
+---
+Here are the updated project timelines
+---
+Flash sale - 80% off everything today only!
+---
+Can we reschedule our meeting to next week?
+
+---
+
+EXPECTED RESULTS:
+
+Spam Examples (should be labeled as SPAM 🚫):
+1. "Get 50% off today! Limited time offer. Click here now!"
+2. "You've won a free iPhone! Claim your prize today"
+3. "Urgent action required! Update your account immediately"
+4. "Congratulations! You're selected to win $1000"
+5. "Flash sale - 80% off everything today only!"
+
+Legitimate Examples (should be labeled as LEGITIMATE ✅):
+1. "Please find the attached quarterly report for review"
+2. "Meeting tomorrow at 10 AM in conference room B"
+3. "Team lunch tomorrow at noon. RSVP by EOD today"
+4. "Here are the updated project timelines"
+5. "Can we reschedule our meeting to next week?"
+
+---
+
+Try copying different sections or the entire batch and see how the model classifies them!

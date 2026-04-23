@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Classification System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📧 Email Classification System</h1>
+            <p class="subtitle">Detect spam emails using Machine Learning</p>
+        </header>
+
+        <main>
+            <!-- API Status -->
+            <div class="status-container">
+                <div id="status" class="status-indicator offline">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Checking connection...</span>
+                </div>
+            </div>
+
+            <!-- Single Email Classification -->
+            <section class="section">
+                <h2>Classify Single Email</h2>
+                <div class="input-group">
+                    <textarea 
+                        id="emailInput" 
+                        placeholder="Paste your email content here..." 
+                        rows="6"
+                    ></textarea>
+                    <button id="classifyBtn" class="btn btn-primary">Classify Email</button>
+                </div>
+
+                <!-- Result -->
+                <div id="result" class="result-container" style="display: none;">
+                    <div id="resultCard" class="result-card">
+                        <div class="result-header">
+                            <h3 id="resultLabel"></h3>
+                            <span id="resultIcon" class="result-icon"></span>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <label>Classification:</label>
+                                <span id="resultClassification"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Confidence:</label>
+                                <span id="resultConfidence"></span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div id="confidenceBar" class="bar-fill"></div>
+                            </div>
+                            <div class="probabilities">
+                                <div class="prob-item">
+                                    <label>Legitimate Probability:</label>
+                                    <span id="probLegitimate"></span>
+                                </div>
+                                <div class="prob-item">
+                                    <label>Spam Probability:</label>
+                                    <span id="probSpam"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="error" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Batch Classification -->
+            <section class="section">
+                <h2>Classify Multiple Emails</h2>
+                <div class="input-group">
+                    <textarea 
+                        id="batchInput" 
+                        placeholder="Enter emails separated by '---' on a new line..." 
+                        rows="8"
+                    ></textarea>
+                    <button id="classifyBatchBtn" class="btn btn-primary">Classify Batch</button>
+                </div>
+
+                <!-- Batch Results -->
+                <div id="batchResults" class="batch-results" style="display: none;">
+                    <h3>Batch Results</h3>
+                    <div id="batchResultsContainer"></div>
+                </div>
+            </section>
+
+            <!-- Examples -->
+            <section class="section examples-section">
+                <h2>Sample Emails</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h4>Spam Example</h4>
+                        <p>"Get 50% off today! Limited time offer. Click here now!"</p>
+                        <button class="btn btn-small" onclick="loadExample(this)">Load</button>
+                    </div>
+                    <div class="example-card">
+                        <h4>Legitimate Example</h4>
+                        <p>"Please find the attached quarterly report for review"</p>
+                        <button class="btn btn-small" onclick="loadExample(this)">Load</button>
+                    </div>
+                    <div class="example-card">
+                        <h4>Spam Example</h4>
+                        <p>"You've won a free iPhone! Claim your prize today"</p>
+                        <button class="btn btn-small" onclick="loadExample(this)">Load</button>
+                    </div>
+                    <div class="example-card">
+                        <h4>Legitimate Example</h4>
+                        <p>"Meeting tomorrow at 10 AM in conference room B"</p>
+                        <button class="btn btn-small" onclick="loadExample(this)">Load</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with Flask & Scikit-learn | NLP Email Classification System</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
